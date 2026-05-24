@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Frequency Diagnostic</title>
+<style>
+  :root{
+    --ink:#1A1614;
+    --champagne:#E8DCC2;
+    --champagne-dim:#B9AE97;
+    --oxblood:#6B2A26;
+    --paper:#EFE8D8;
+    --field:#FBF7EC;
+    --ink-soft:#3a322d;
+    --spine:'Helvetica Neue','Neue Haas Grotesk Display',Helvetica,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    font-family:var(--spine);
+    background:var(--ink);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:660px;margin:0 auto;}
+
+  /* ---------- HERO (ink ground) ---------- */
+  .hero{
+    background:var(--ink);
+    color:var(--champagne);
+    padding:54px 28px 46px;
+    border-bottom:1px solid var(--oxblood);
+  }
+  .kicker{
+    font-size:11px;font-weight:700;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--champagne-dim);
+    margin-bottom:26px;
+  }
+  .kicker .dot{color:var(--oxblood);}
+  .title{
+    font-size:clamp(34px,9vw,52px);font-weight:700;
+    letter-spacing:-.01em;line-height:.98;text-transform:uppercase;
+    margin-bottom:22px;
+  }
+  .title .pd{color:var(--oxblood);}
+  .lede{
+    font-size:17px;font-weight:400;color:var(--champagne);
+    max-width:42ch;margin-bottom:14px;
+  }
+  .sub{
+    font-size:15px;font-weight:400;color:var(--champagne-dim);
+    max-width:42ch;
+  }
+  .howto{
+    margin-top:34px;padding-top:24px;
+    border-top:1px solid rgba(232,220,194,.18);
+    font-size:14px;color:var(--champagne-dim);max-width:50ch;
+  }
+  .howto b{color:var(--champagne);font-weight:700;
+    letter-spacing:.16em;text-transform:uppercase;font-size:11px;
+    display:block;margin-bottom:8px;}
+
+  /* ---------- BODY (champagne ground) ---------- */
+  .body{background:var(--paper);padding:8px 28px 40px;}
+  .part{padding:34px 0 6px;border-bottom:1px solid rgba(107,42,38,.22);}
+  .part:last-of-type{border-bottom:0;}
+  .part-head{display:flex;align-items:baseline;gap:12px;margin-bottom:22px;}
+  .part-num{
+    font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--oxblood);
+  }
+  .part-name{
+    font-size:13px;font-weight:700;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--ink);
+  }
+  .field{margin-bottom:20px;}
+  .field label{
+    display:block;font-size:15px;font-weight:400;color:var(--ink-soft);
+    margin-bottom:8px;
+  }
+  textarea{
+    width:100%;font-family:var(--spine);font-size:16px;color:var(--ink);
+    background:var(--field);border:1px solid rgba(107,42,38,.28);
+    border-radius:2px;padding:12px 14px;resize:vertical;min-height:58px;
+    line-height:1.5;transition:border-color .15s,box-shadow .15s;
+  }
+  textarea::placeholder{color:#b6a98f;}
+  textarea:focus{
+    outline:none;border-color:var(--oxblood);
+    box-shadow:0 0 0 2px rgba(107,42,38,.14);
+  }
+
+  /* ---------- CTA (ink ground) ---------- */
+  .cta{background:var(--ink);color:var(--champagne);padding:42px 28px 30px;}
+  .copybtn{
+    width:100%;font-family:var(--spine);font-size:14px;font-weight:700;
+    letter-spacing:.2em;text-transform:uppercase;
+    background:var(--oxblood);color:var(--champagne);
+    border:none;border-radius:2px;padding:20px;cursor:pointer;
+    transition:background .18s,transform .1s;
+  }
+  .copybtn:hover{background:#7c322d;}
+  .copybtn:active{transform:translateY(1px);}
+  .copybtn.done{background:var(--champagne);color:var(--ink);}
+  .next{
+    text-align:center;font-size:13px;color:var(--champagne-dim);
+    margin:26px 0 14px;letter-spacing:.04em;
+  }
+  .ai-row{display:flex;gap:12px;}
+  .ai-btn{
+    flex:1;text-align:center;text-decoration:none;
+    font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--champagne);border:1px solid rgba(232,220,194,.35);
+    border-radius:2px;padding:14px;transition:border-color .15s,background .15s;
+  }
+  .ai-btn:hover{border-color:var(--champagne);background:rgba(232,220,194,.06);}
+  .signoff{
+    margin-top:36px;padding-top:24px;
+    border-top:1px solid rgba(232,220,194,.18);
+    font-size:14px;color:var(--champagne-dim);
+  }
+  .signoff .line{color:var(--champagne);margin-bottom:6px;}
+  .signoff .name{
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--oxblood);font-weight:700;margin-top:14px;
+  }
+  .foot{
+    background:var(--ink);text-align:center;padding:0 28px 40px;
+    font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+    color:rgba(185,174,151,.5);
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .hero,.body,.cta{animation:rise .6s ease both;}
+    .body{animation-delay:.08s;}
+    .cta{animation-delay:.16s;}
+    @keyframes rise{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">The Frequency Method <span class="dot">·</span> Diagnostic 01</div>
+    <h1 class="title">The Frequency<br>Diagnostic<span class="pd">.</span></h1>
+    <p class="lede">For when you can't tell if it's chemistry or chaos.</p>
+    <p class="sub">You're not confused. You're just not tracking the right data.</p>
+    <div class="howto">
+      <b>How to use</b>
+      Fill out every section. Write the truth — not what sounds right. When you're done, tap <b style="display:inline;letter-spacing:0;text-transform:none;font-size:14px;">Copy everything</b> and paste it into ChatGPT or Claude. No advice. No guessing. Just behavior.
+    </div>
+  </header>
+
+  <main class="body">
+
+    <section class="part" data-label="PART 01 — CONTEXT">
+      <div class="part-head"><span class="part-num">01 —</span><span class="part-name">Context</span></div>
+      <div class="field"><label>What happened?</label><textarea placeholder="Just the facts of the situation…"></textarea></div>
+      <div class="field"><label>Who is involved?</label><textarea></textarea></div>
+      <div class="field"><label>What is bothering you most?</label><textarea></textarea></div>
+    </section>
+
+    <section class="part" data-label="PART 02 — FACTS">
+      <div class="part-head"><span class="part-num">02 —</span><span class="part-name">Facts</span></div>
+      <div class="field"><label>What was said?</label><textarea></textarea></div>
+      <div class="field"><label>What was done?</label><textarea></textarea></div>
+      <div class="field"><label>What felt inconsistent?</label><textarea></textarea></div>
+    </section>
+
+    <section class="part" data-label="PART 03 — BODY">
+      <div class="part-head"><span class="part-num">03 —</span><span class="part-name">Body</span></div>
+      <div class="field"><label>How did your body feel during?</label><textarea></textarea></div>
+      <div class="field"><label>How did your body feel after?</label><textarea></textarea></div>
+    </section>
+
+    <section class="part" data-label="PART 04 — FLAGS">
+      <div class="part-head"><span class="part-num">04 —</span><span class="part-name">Flags</span></div>
+      <div class="field"><label>Green flags — what felt aligned, honest, or steady?</label><textarea></textarea></div>
+      <div class="field"><label>Yellow flags — what made you pause, even briefly?</label><textarea></textarea></div>
+      <div class="field"><label>Red flags — what would you never accept from someone you respect?</label><textarea></textarea></div>
+    </section>
+
+    <section class="part" data-label="PART 05 — DECISION">
+      <div class="part-head"><span class="part-num">05 —</span><span class="part-name">Decision</span></div>
+      <div class="field"><label>What is the clearest signal?</label><textarea></textarea></div>
+      <div class="field"><label>What are you explaining away?</label><textarea></textarea></div>
+      <div class="field"><label>What is the next best move?</label><textarea></textarea></div>
+    </section>
+
+  </main>
+
+  <section class="cta">
+    <button class="copybtn" id="copybtn" onclick="copyAll()">Copy everything</button>
+    <p class="next">Now paste it into a fresh chat —</p>
+    <div class="ai-row">
+      <a class="ai-btn" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
+      <a class="ai-btn" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>
+    </div>
+    <div class="signoff">
+      <p class="line">I spent years explaining away behavior I could already feel.</p>
+      <p>The Frequency Method is the instrument I wish I'd had. This diagnostic is the first page of it. You are not confused. You are just not tracking the right data. Now you are.</p>
+      <p class="name">— Kara Cheri</p>
+    </div>
+  </section>
+
+  <div class="foot">The Frequency Method · Kara Cheri · Est. 2026</div>
+
+</div>
+
+<script>
+  var PROMPT = "I want you to act like a calm behavioral intelligence guide. Do not soften the truth. Do not offer reassurance. Use only the answers after each \"Answer:\" below. Base everything on behavior and body signals — not interpretation, not advice, not empathy.\n\nReturn, in this order:\n1. Facts\n2. Body signal\n3. Flags (green / yellow / red)\n4. Chemistry vs. capacity\n5. What I'm explaining away\n6. Best next move\n7. Closing truth\n\nKeep the response under 300 words. End with one sentence I can carry with me.";
+
+  function buildText(){
+    var out = [PROMPT, "\n———\n", "THE FREQUENCY DIAGNOSTIC"];
+    document.querySelectorAll('.part').forEach(function(part){
+      out.push("\n" + part.getAttribute('data-label'));
+      part.querySelectorAll('.field').forEach(function(f){
+        var q = f.querySelector('label').textContent.trim();
+        var a = f.querySelector('textarea').value.trim();
+        out.push(q + "\nAnswer: " + a);
+      });
+    });
+    return out.join("\n");
+  }
+
+  function flashDone(){
+    var b = document.getElementById('copybtn');
+    var orig = b.textContent;
+    b.textContent = "Copied — now paste it in";
+    b.classList.add('done');
+    setTimeout(function(){ b.textContent = orig; b.classList.remove('done'); }, 2600);
+  }
+
+  function copyAll(){
+    var text = buildText();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(flashDone, fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position='fixed'; ta.style.top='-1000px';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      try{ document.execCommand('copy'); flashDone(); }catch(e){}
+      document.body.removeChild(ta);
+    }
+  }
+</script>
+</body>
+</html>
